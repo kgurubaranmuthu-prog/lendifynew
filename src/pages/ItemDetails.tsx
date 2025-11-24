@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
-import { Star, User, MapPin, Calendar, Shield } from 'lucide-react';
+import { Star, MapPin, Shield } from 'lucide-react';
 import { Button } from '../components/Button';
 import { useStore } from '../store/useStore';
 
@@ -14,11 +14,16 @@ export const ItemDetails: React.FC = () => {
   const communities = useStore(state => state.communities);
 
   const item = items.find(i => i.id === id);
-  const owner = users.find(u => u.id === item?.ownerId);
+  if (!item) return <div className="p-6">Item not found</div>;
+
+  const owner = users.find(u => u.id === item.ownerId);
   const ownerCommunity = communities.find(c => c.id === owner?.communityId);
 
-  if (!item || !owner) {
-    return <div>Item not found</div>;
+  // Advance amount: use explicit field if provided, otherwise default to 10% of security deposit
+  const advanceAmount = item.advance ?? Math.round((item.securityDeposit || 0) * 0.1);
+
+  if (!owner) {
+    return <div className="p-6">Owner information not found</div>;
   }
 
   return (
@@ -29,6 +34,7 @@ export const ItemDetails: React.FC = () => {
         </button>
       </div>
 
+      {/* Image section */}
       <div className="relative">
         <div className="relative aspect-[4/3] bg-gray-200">
           <img
@@ -52,12 +58,16 @@ export const ItemDetails: React.FC = () => {
         )}
       </div>
 
+      {/* Details */}
       <div className="max-w-4xl mx-auto px-4 py-6 space-y-6">
+        {/* Title and Price */}
         <div>
           <h1 className="text-2xl font-bold text-gray-900 mb-2">{item.title}</h1>
           <p className="text-3xl font-bold text-[#34A853]">₹{item.pricePerDay}/day</p>
+          <p className="text-sm text-gray-600 mt-1">Advance: ₹{advanceAmount}</p>
         </div>
 
+        {/* Owner info */}
         <div className="bg-white rounded-lg shadow-md p-4">
           <h3 className="font-semibold text-gray-900 mb-3">Owner</h3>
           <div className="flex items-center justify-between">
@@ -85,11 +95,13 @@ export const ItemDetails: React.FC = () => {
           </div>
         </div>
 
+        {/* Description */}
         <div className="bg-white rounded-lg shadow-md p-4">
           <h3 className="font-semibold text-gray-900 mb-2">Description</h3>
           <p className="text-gray-600 leading-relaxed">{item.description}</p>
         </div>
 
+        {/* Location */}
         <div className="bg-white rounded-lg shadow-md p-4">
           <h3 className="font-semibold text-gray-900 mb-3">Location</h3>
           <div className="flex items-center gap-2 text-gray-600">
@@ -98,6 +110,7 @@ export const ItemDetails: React.FC = () => {
           </div>
         </div>
 
+        {/* Reviews */}
         {item.reviewCount > 0 && (
           <div className="bg-white rounded-lg shadow-md p-4">
             <h3 className="font-semibold text-gray-900 mb-3">
@@ -113,11 +126,13 @@ export const ItemDetails: React.FC = () => {
         )}
       </div>
 
+      {/* Bottom booking section */}
       <div className="fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 p-4 shadow-lg">
         <div className="max-w-4xl mx-auto flex items-center justify-between gap-4">
           <div>
             <p className="text-sm text-gray-600">Price per day</p>
             <p className="text-2xl font-bold text-[#34A853]">₹{item.pricePerDay}</p>
+            <p className="text-sm text-gray-600">Advance: ₹{advanceAmount}</p>
           </div>
           <Button
             size="lg"

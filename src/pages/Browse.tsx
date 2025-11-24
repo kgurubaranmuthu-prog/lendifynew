@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { Header, BottomNav } from '../components/Header';
 import { ItemCard } from '../components/ItemCard';
-import { Filter, ArrowUpDown } from 'lucide-react';
+import { Filter } from 'lucide-react';
 import { useStore } from '../store/useStore';
 import { Button } from '../components/Button';
 
@@ -11,12 +11,23 @@ export const Browse: React.FC = () => {
   const categoryFilter = searchParams.get('category');
 
   const items = useStore(state => state.items);
+  const communities = useStore(state => state.communities);
   const [showFilters, setShowFilters] = useState(false);
   const [sortBy, setSortBy] = useState('relevance');
   const [priceRange, setPriceRange] = useState({ min: 0, max: 10000 });
+  const [communityFilter, setCommunityFilter] = useState('all');
 
   const filteredItems = items.filter(item => {
     if (categoryFilter && item.category !== categoryFilter) return false;
+    if (communityFilter !== 'all') {
+
+// match by communityId (either item.communityId or owner.communityId)
+
+const owner = useStore.getState().users.find(u => u.id === item.ownerId);
+
+if (owner?.communityId !== communityFilter) return false;
+
+}
     if (item.pricePerDay < priceRange.min || item.pricePerDay > priceRange.max) return false;
     return true;
   });
@@ -32,7 +43,7 @@ export const Browse: React.FC = () => {
     <div className="min-h-screen bg-gray-50 pb-24">
       <Header title="Browse Items" />
 
-      <div className="max-w-7xl mx-auto px-4 py-4">
+      <div className="flex flex-wrap gap-3 mb-6">
         <div className="flex gap-3 mb-6">
           <Button
             variant="outline"
@@ -43,6 +54,29 @@ export const Browse: React.FC = () => {
             <Filter size={18} />
             Filter
           </Button>
+          {/* Community filter dropdown */}
+
+<select
+
+value={communityFilter}
+
+onChange={e => setCommunityFilter(e.target.value)}
+
+className="px-3 py-2 border-2 border-[#4285F4] text-[#4285F4] rounded-lg text-sm font-medium"
+
+>
+
+<option value="all">All Communities</option>
+
+{communities.map(c => (
+
+<option key={c.id} value={c.id}>{c.name}</option>
+
+))}
+
+</select>
+
+{/* Sort options */}
           <select
             value={sortBy}
             onChange={e => setSortBy(e.target.value)}

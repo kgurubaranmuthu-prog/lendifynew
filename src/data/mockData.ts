@@ -76,6 +76,8 @@ export const items = [
     pricePerDay: 1200,
     approximateValue: 85000,
     securityDeposit: 10000,
+    advance: 1500, // Added explicit advance
+    communityId: '1',
     images: [
       'https://images.pexels.com/photos/51383/photo-camera-subject-photographer-51383.jpeg?auto=compress&cs=tinysrgb&w=800',
       'https://images.pexels.com/photos/90946/pexels-photo-90946.jpeg?auto=compress&cs=tinysrgb&w=800'
@@ -94,6 +96,8 @@ export const items = [
     pricePerDay: 500,
     approximateValue: 12000,
     securityDeposit: 2000,
+    advance: 300, // Added explicit advance
+    communityId: '2',
     images: [
       'https://images.pexels.com/photos/699558/pexels-photo-699558.jpeg?auto=compress&cs=tinysrgb&w=800',
       'https://images.pexels.com/photos/1687845/pexels-photo-1687845.jpeg?auto=compress&cs=tinysrgb&w=800'
@@ -112,6 +116,8 @@ export const items = [
     pricePerDay: 2500,
     approximateValue: 95000,
     securityDeposit: 15000,
+    advance: 2500, // Added explicit advance
+    communityId: '1',
     images: [
       'https://images.pexels.com/photos/744320/pexels-photo-744320.jpeg?auto=compress&cs=tinysrgb&w=800',
       'https://images.pexels.com/photos/1763075/pexels-photo-1763075.jpeg?auto=compress&cs=tinysrgb&w=800'
@@ -130,6 +136,8 @@ export const items = [
     pricePerDay: 1500,
     approximateValue: 75000,
     securityDeposit: 12000,
+    // no explicit advance — will auto calculate 10% (₹1200)
+    communityId: '1',
     images: [
       'https://images.pexels.com/photos/1483130/pexels-photo-1483130.jpeg?auto=compress&cs=tinysrgb&w=800',
       'https://images.pexels.com/photos/2876511/pexels-photo-2876511.jpeg?auto=compress&cs=tinysrgb&w=800'
@@ -148,6 +156,8 @@ export const items = [
     pricePerDay: 300,
     approximateValue: 8000,
     securityDeposit: 1500,
+    advance: 200, // Added explicit advance
+    communityId: '2',
     images: [
       'https://images.pexels.com/photos/5691607/pexels-photo-5691607.jpeg?auto=compress&cs=tinysrgb&w=800'
     ],
@@ -165,6 +175,8 @@ export const items = [
     pricePerDay: 800,
     approximateValue: 35000,
     securityDeposit: 5000,
+    // no explicit advance — will auto calculate 10% (₹500)
+    communityId: '1',
     images: [
       'https://images.pexels.com/photos/2235130/pexels-photo-2235130.jpeg?auto=compress&cs=tinysrgb&w=800'
     ],
@@ -174,6 +186,7 @@ export const items = [
     unavailableDates: ['2025-10-27']
   }
 ];
+// existing exports above...
 
 export const bookings = [
   {
@@ -189,11 +202,7 @@ export const bookings = [
     serviceFee: 360,
     securityDeposit: 10000,
     pickupConfirmed: true,
-    returnConfirmed: true,
-    renterReview: {
-      rating: 5,
-      comment: 'Amazing camera! Rajesh was very helpful and the equipment was in perfect condition.'
-    }
+    returnConfirmed: true
   },
   {
     id: '2',
@@ -209,27 +218,6 @@ export const bookings = [
     securityDeposit: 15000,
     pickupConfirmed: false,
     returnConfirmed: false
-  }
-];
-
-export const reviews = [
-  {
-    id: '1',
-    bookingId: '1',
-    fromUserId: '2',
-    toUserId: '1',
-    rating: 5,
-    comment: 'Amazing camera! Rajesh was very helpful and the equipment was in perfect condition.',
-    createdAt: '2025-10-23'
-  },
-  {
-    id: '2',
-    bookingId: '1',
-    fromUserId: '1',
-    toUserId: '2',
-    rating: 5,
-    comment: 'Great renter! Took good care of the equipment and returned on time.',
-    createdAt: '2025-10-23'
   }
 ];
 
@@ -251,14 +239,5 @@ export const messages = [
     message: 'Great! The equipment is ready. What time would you like to pick it up?',
     timestamp: '2025-10-19T10:35:00',
     read: true
-  },
-  {
-    id: '3',
-    bookingId: '2',
-    senderId: '1',
-    receiverId: '2',
-    message: 'How about 5 PM on the 28th?',
-    timestamp: '2025-10-19T10:40:00',
-    read: false
   }
 ];
